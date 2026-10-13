@@ -30,7 +30,7 @@ nav a{margin-right:16px}
 <body>
 <main>
 <h1>Privacy Policy for Android — Daisy Bunny: Play &amp; Learn</h1>
-<p><strong>Effective date:</strong> 2026-10-03
+<p><strong>Effective date:</strong> 2026-10-13
 <strong>Applies to:</strong> Daisy Bunny: Play &amp; Learn for Android phones and tablets (package <code>com.sangnguyen.daisybunny</code>), distributed on Google Play.
 The policy for iPhone and iPad is <a href="../">here</a>.</p>
 <h2>The short version</h2>
@@ -74,7 +74,7 @@ diagnostics: from time to time they send Google technical information such as th
 the library version, and whether a feature ran or failed. This is Google's, not ours — the app adds nothing to it and
 cannot read it — and it does not contain anything your child said, drew or photographed.</p>
 <h2>What is kept on the device</h2>
-<p>Two things, both in the app's own storage, both gone when the app is deleted.</p>
+<p>The following, all in the app's own storage, all gone when the app is deleted.</p>
 <p><strong>Your settings.</strong> Her name, the interface language, whether she greets your child on launch,
 whether progress is remembered, and whether the microphone, camera and a daily time limit are on.</p>
 <p><strong>Your child's progress, and only while "Remember what has been practised" is switched on.</strong> For each thing they
@@ -84,14 +84,85 @@ That is at most six hundred items. Alongside it, the last fourteen days, each ho
 many questions were asked and answered correctly, how many stops of that day's lesson were walked,
 how many minutes were spent, and whether the day's lesson, review and keepsake were finished. And
 the list of keepsakes earned, which is a list of names of pictures already inside the app.</p>
+<p><strong>Your child's profile, if you fill it in.</strong> A first name, a picture chosen from the animals the app
+already draws, the month and year of birth, an age band, the topics you ticked as your child's
+interests, and which friend (the bunny or the cat) they play with. It is used to greet your child by
+name and to choose the right level. The name is never given to any language model.</p>
+<p><strong>Your child's drawings and coloured pages, if they keep them.</strong> A picture your child draws or colours
+and keeps is saved in the app's own storage, in a folder for that child, so it is still in the cupboard
+tomorrow. A coloured page is kept as the list of colours your child put in each area, with a small
+preview. These pictures never leave the device unless a grown-up prints or shares one (see "Things a
+grown-up can choose to send" below).</p>
+<p><strong>Gift Station stamps and outfits, and only while "Remember what has been practised" is switched on.</strong>
+When your child finishes part of the day (a lesson, an English lesson, a piano lesson, a game, a
+jigsaw picture, a song or a story), the Gift Station can put a stamp on their card: at most three a day,
+and five stamps fill a card. A full card is exchanged for an outfit or an accessory your child chooses
+for Daisy or Miu. What is stored, for each child, is the identifiers of the finished parts that earned a
+stamp, the dates, which outfits and accessories they have chosen and which ones each friend is wearing.
+Nothing is sold at the Gift Station, nothing is random, and no money is involved. Deleting the child's
+profile or the app removes it.</p>
+<p><strong>Dress-Up Salon outfits and photos.</strong> What your child has dressed Daisy or Miu in, and the photos
+they take in the Salon: an album of the 24 most recent photos for each child, in the app's own storage.
+A photo goes into the device's photo gallery only when your child chooses to save it there; the app can add a picture to the gallery but cannot read anything in it. There is no share button, and no photo leaves the device.</p>
+<p><strong>Daisy Adventures progress and pages.</strong> Which episodes and stops your child has finished, and the pages
+they made along the way, kept for the episode's book in the app's own storage, for each child.</p>
+<p><strong>Which activities are shown.</strong> If a grown-up hides activities for a child in Settings, the list of
+hidden activities is kept for that child, as identifiers only.</p>
+<p><strong>The last grown-up question.</strong> The question the grown-ups' gate asked last, with its answer, so the
+next question is a different one. It is kept for the device, not for a child.</p>
+<p><strong>What Daisy remembers your child likes ("Remembered likes").</strong> When your child tells Daisy
+something like "I like cats" or "I love dinosaurs", or keeps choosing the same activity, Daisy can
+remember it, so that she can pick drawing ideas, stories, words and lessons that suit your child,
+and answer at the length your child prefers. This is how it works:</p>
+<ul>
+<li><em>What is stored.</em> Only identifiers the app already has: a picture-word (for example "cat"), an
+  animal group, a topic, an activity, and whether your child prefers short answers. Each entry
+  records whether your child said it or Daisy noticed it, and dates so it can expire. Nothing your
+  child said is stored as words, and there is no field where a sentence could be kept.</li>
+<li><em>What is never stored.</em> No recording, no transcript, no free text. Nothing about family, the body or
+  feelings, even if your child mentions them. No marks, test results or labels such as "bad at
+  maths": what your child has learned is only ever taken from the practice record above.</li>
+<li><em>How long.</em> Something your child said is kept for 180 days after it was last said; something Daisy
+  only noticed, for 30 days. At most 24 entries per child, and older ones are removed first. If your
+  child says they no longer like something, or says "forget that", it is removed.</li>
+<li><em>Encrypted, on this device only.</em> The entries are encrypted (AES-256 with an HMAC-SHA-256 integrity
+  check) before they are written, with a 32-byte key made at random on the phone the first time it is needed. That key
+  is itself encrypted by a key created inside the Android Keystore that can never be exported from it, and the wrapped
+  key is kept in the app's storage, in the folder Android excludes from backup. A backup or a copied file therefore
+  contains entries that cannot be opened on another phone, and Daisy starts again there with nothing remembered. If the
+  Keystore cannot be reached, nothing is read or written. Each child's entries are sealed separately, so one child's
+  entries cannot be read as another's.</li>
+<li><em>Never shared.</em> The entries are never sent to any server, never shared with any third party, and
+  never included in Advanced AI requests. When the model built into the device writes one of Daisy's
+  answers, it may be given up to three of the remembered words (for example "cat, dinosaurs") so the
+  answer can use an example your child likes; that happens on the device and nothing leaves it.</li>
+<li><em>On by default, and yours to switch off.</em> "Remembered likes" is on for each child unless you switch
+  it off. In Settings, behind the grown-up question, you can see the list for each child, remove any
+  entry, turn "Short answers" on or off, press "Forget everything", or switch remembering off.
+  Switching it off stops Daisy using the list and adding to it; what is already stored stays, still
+  encrypted, until you delete it. "Clear progress" also deletes it. If the stored entries ever cannot
+  be opened, they are set aside and remembering starts switched off, so a choice you made is never
+  silently undone.</li>
+</ul>
 <p><strong>What is never kept.</strong> Nothing your child said, and no recording of their voice. No transcript, no
-free text of any kind, no photograph, and no drawing. What is written down is a set of identifiers,
-dates and counts, and nothing that could be read back as something your child said or made.</p>
+free text of any kind, and no photograph. Apart from the pictures your child chooses to keep (described
+above), what is written down is a set of identifiers, dates and counts, and nothing that could be read
+back as something your child said.</p>
 <p><strong>Switching it off, and clearing it.</strong> "Remember what has been practised" is in the app's
 settings, behind a question only a grown-up can answer. Turning it off stops anything being written and leaves the
 existing record untouched; a separate button clears the record entirely. A daily time limit needs
 the record switched on, because there is nowhere else to count the minutes, and the app says so
 rather than offering a limit that would never arrive.</p>
+<p><strong>Deleting one child's profile.</strong> At the foot of the child's profile card in Settings, behind the
+grown-up question, a grown-up can delete the profile of the child who is playing. The app asks twice,
+and the second time the buttons swap places, so that a double tap keeps the child. It deletes, for that
+child only: their progress and keepsakes, their drawings and coloured pages, what Daisy remembers they
+like, the Advanced AI permission, which songs they watched, their English, piano and game records, their
+Gift Station stamps and outfits, their Dress-Up Salon outfits and photos, their Daisy Adventures progress
+and pages, the activities hidden for them, and their name, picture and month and year of birth. It does not touch
+the settings of the device, purchases, the daily time limits, or the song videos downloaded to the device,
+which every child shares. There is no undo. If another child is on the device, the app carries on with
+them; if none is left, the app starts again at its welcome screen.</p>
 <p><strong>The free month.</strong> The date the free month started is kept in the app's storage and, so that
 reinstalling does not restart it, in Google's Block Store on this device, with cloud backup switched off. It is a
 date, nothing more.</p>
@@ -109,29 +180,73 @@ date, nothing more.</p>
   Nano model the first time a feature needs one; that download is Google's and carries nothing about your child.</li>
 <li>It has no social features or messaging, and no links a child can reach that leave the app.</li>
 </ul>
+<h2>Song video downloads</h2>
+<p>The Sing to Learn videos are not inside the app when it is installed. When your child taps a song
+video that is not on the device yet, the app asks Google's Firebase Storage (a file-hosting service)
+for that one video file over an encrypted connection. The request names only the file. It carries no
+account, no identifier, nothing your child said or did. On Android the download goes through the same Firebase client library the app
+carries for Advanced AI; what that library and Google's other libraries report is described above. As with any download from the internet, Google's servers see the device's IP address in order to
+send the file back; the app does not keep or use it, and no one links it to your child. The file is
+checked against the copy the app was built with, kept on the device (excluded from cloud backup), and
+from then on plays with no internet. Which songs your child watched is remembered on the device only.
+A grown-up can see how much space the videos take and delete them all in Settings, behind the
+grown-up question.</p>
 <h2>Things a grown-up can choose to send</h2>
-<p>Behind the grown-up question, a parent or guardian can:</p>
+<p>The app never sends anything by itself. Behind the grown-up question, a parent or guardian can:</p>
 <ul>
-<li><strong>Share the weekly progress report.</strong> The Share button builds a short summary with each child's first
-  name and lesson counts and opens the Android share sheet. You choose where it goes, or you close it and nothing is
-  sent.</li>
-<li><strong>Report a story.</strong> This opens a draft email to the support address with only the story's identifier,
-  revision, language and the reason. You press send.</li>
-<li><strong>Open a web page</strong> such as this policy, in your browser. Nothing about you or your child is added to
-  the address.</li>
+<li><strong>Share the weekly progress report.</strong> The Share button on the progress screen builds a short
+  summary that includes each child's first name and lesson counts, and opens the Android share sheet.
+  You choose where it goes or you close the sheet and nothing is
+  sent. The app does not see or keep who received it.</li>
+<li><strong>Print a page.</strong> A blank colouring page, a picture your child kept, or a certificate when your child
+  finishes an English unit, a piano lesson or a jigsaw picture. The page is drawn on the device after
+  the grown-up question is answered, then handed to Android's print service, which shows the system print screen (a printer, or
+  "Save as PDF"). The certificate shows your child's
+  first name, the friend's name (Daisy or Miu), what was finished and the date; it is drawn on the
+  device and the name is not sent anywhere by the app. Nothing leaves the device unless you choose a
+  printer or a place to save it on that screen, and the app is not told where the page went.</li>
+<li><strong>Report a story.</strong> This opens a draft email to the support address with only the story's
+  identifier, revision, language and the reason. It contains no child information. You press send.</li>
+<li><strong>Open a web page.</strong> The privacy policy opens in your browser. No
+  information about you or your child is added to the address.</li>
 <li><strong>Open Android Settings</strong> to change a permission.</li>
 </ul>
 <h2>Children</h2>
-<p>The app is designed for children aged four to eight, is part of Google Play's Designed for Families program, and is
-intended to be set up by a parent or guardian. Every purchase sits behind a parental gate that asks a two-digit
-multiplication; no screen a child can reach shows a price or a way to buy. The app itself holds nothing about your child
-anywhere but on your device: its own settings clear it, and uninstalling clears it too.</p>
+<p>The app is designed for children aged four to eight and is part of Google Play's Designed for Families program, and is intended to be set up by a parent or
+guardian. It contains in-app purchases, and every one of them sits behind a parental gate that asks a short sum written in words (for example twenty-three plus fourteen); no screen a child can reach shows a price or a way to buy. Nothing about your child is held by this app anywhere but your device, so there is nothing held
+elsewhere for you to request or correct. Everything the app has written down is on your own device, and the app's own settings will
+clear it; deleting the app clears it too. If you would like the permissions revoked, use Android
+Settings; the app handles a revoked permission by explaining the situation and continuing to work
+without that feature.</p>
 <h2>Permissions you can change at any time</h2>
 <p>Settings › Apps › Daisy Bunny › Permissions: Microphone, Camera and Notifications. Turning any of them off disables
 only the activities that need it. The rest of the app keeps working.</p>
 <h2>Changes to this policy</h2>
 <p>If the Android app begins to collect or transmit anything new, this policy will be updated before that version is
-submitted, with a new effective date.</p>
+submitted, and the change will be described here with a new effective date.</p>
+<ul>
+<li><strong>2026-10-13:</strong> added the Dress-Up Salon's outfits and photo album (a photo goes into Photos only when
+  the child chooses to save it; the app cannot read Photos), Daisy Adventures progress and pages, the
+  activities a grown-up hides for a child, and the last grown-up question, all kept on the device. Deleting a
+  child's profile now removes their Salon photos, Adventures pages and hidden-activity list too. The grown-ups' gate now asks a short sum written in words instead of a multiplication, and the Android page now
+  carries every paragraph of the iPhone and iPad policy with the Android services named. Nothing new is sent or
+  collected by this app.</li>
+<li><strong>2026-10-06:</strong> added printing a page through Android's print service behind the grown-up question
+  (the certificate shows the child's first name, drawn on the device); deleting one child's profile, and
+  exactly what it removes; and the Gift Station's stamps and outfits, kept on the device for each child.
+  Also listed the drawings and coloured pages a child keeps, which were kept on the device before this
+  date but described as not kept. Nothing new is sent or collected by this app.</li>
+<li><strong>2026-10-05:</strong> added "Remembered likes": Daisy can remember, on the device, what each child likes, as
+  identifiers the app already has, encrypted with a key wrapped by the Android Keystore of this device. It is on by
+  default and a grown-up can review, delete or switch it off in Settings. Nothing is sent or shared.
+  Also listed the child's profile, which was kept on the device before this date but not described here.</li>
+<li><strong>2026-10-01:</strong> added song video downloads: one file request to Google's Firebase Storage when a child
+  chooses a song video that is not on the device yet. Nothing about the child is sent, and nothing is
+  collected by this app.</li>
+<li><strong>2026-10-03:</strong> first Android policy: Advanced AI requests go to Google's Gemini model through Firebase, only for a
+  child whose grown-up has switched it on; the Google libraries the app uses send their own diagnostics to Google;
+  purchases go through Google Play. Nothing is collected by this app.</li>
+</ul>
 <h2>Contact</h2>
 <ul>
 <li>Email: sang89vh@icloud.com</li>
@@ -139,7 +254,7 @@ submitted, with a new effective date.</p>
 </ul>
 <hr />
 <h1>Chính sách quyền riêng tư cho Android — Daisy Bunny: Play &amp; Learn</h1>
-<p><strong>Ngày hiệu lực:</strong> 03/10/2026. Áp dụng cho Daisy Bunny: Play &amp; Learn trên điện thoại và máy tính bảng
+<p><strong>Ngày hiệu lực:</strong> 13/10/2026. Áp dụng cho Daisy Bunny: Play &amp; Learn trên điện thoại và máy tính bảng
 Android (gói <code>com.sangnguyen.daisybunny</code>) phát hành trên Google Play. Chính sách cho iPhone và iPad ở
 <a href="../">đây</a>.</p>
 <h2>Tóm tắt</h2>
@@ -177,7 +292,7 @@ chẩn đoán của Google: thỉnh thoảng chúng gửi cho Google thông tin 
 thư viện, và tính năng có chạy được hay bị lỗi. Đây là dữ liệu của Google, không phải của ứng dụng — ứng dụng không thêm
 gì vào và không đọc được — và nó không chứa điều bé nói, vẽ hay chụp.</p>
 <h2>Máy lưu những gì</h2>
-<p>Hai thứ, đều nằm trong bộ nhớ riêng của ứng dụng, đều mất khi gỡ ứng dụng.</p>
+<p>Những thứ dưới đây, đều nằm trong bộ nhớ riêng của ứng dụng, đều mất khi gỡ ứng dụng.</p>
 <p><strong>Cài đặt của phụ huynh.</strong> Tên của bạn thỏ, ngôn ngữ giao diện, có chào bé khi mở ứng dụng hay
 không, có ghi nhớ tiến độ hay không, và micro, máy ảnh cùng giới hạn thời gian mỗi ngày đang bật
 hay tắt.</p>
@@ -187,14 +302,78 @@ hay tắt.</p>
 mỗi ngày gồm ngày tháng, số câu được hỏi và số câu đúng, số chặng của bài hôm đó đã đi qua, số phút
 đã chơi, và bài học, buổi ôn cùng món quà của ngày đã xong hay chưa. Và danh sách quà đã nhận, vốn
 là danh sách tên các bức tranh có sẵn trong ứng dụng.</p>
+<p><strong>Hồ sơ của bé, nếu phụ huynh điền.</strong> Tên, một hình con vật bé chọn trong số hình ứng dụng có sẵn,
+tháng và năm sinh, nhóm tuổi, những chủ đề phụ huynh đánh dấu là bé thích, và bé chơi với bạn nào
+(thỏ hay mèo). Dùng để chào bé bằng tên và chọn đúng mức bài. Tên bé không bao giờ được đưa cho mô
+hình ngôn ngữ nào.</p>
+<p><strong>Tranh bé vẽ và trang bé tô, nếu bé giữ lại.</strong> Bức tranh bé vẽ hoặc tô rồi giữ lại được lưu trong bộ
+nhớ riêng của ứng dụng, trong một thư mục của riêng bé, để hôm sau vẫn còn trong tủ. Trang tô màu được
+lưu dưới dạng danh sách màu bé đã tô vào từng vùng, kèm một hình xem trước nhỏ. Những bức tranh này
+không rời khỏi máy, trừ khi phụ huynh in hoặc chia sẻ (xem mục "Những gì phụ huynh có thể chọn gửi đi"
+bên dưới).</p>
+<p><strong>Tem và trang phục của Trạm đổi quà, và chỉ khi "Ghi nhớ bài đã học" đang bật.</strong> Khi bé học xong một
+phần trong ngày (bài học, bài tiếng Anh, bài piano, một trò chơi, một bức ghép hình, một bài hát hay
+một câu chuyện), Trạm đổi quà có thể đóng một tem vào thẻ của bé: nhiều nhất ba tem mỗi ngày, năm tem
+là đầy thẻ. Thẻ đầy đổi được một bộ trang phục hoặc phụ kiện bé tự chọn cho Daisy hay Miu. Với mỗi bé,
+máy lưu mã của những phần đã xong được đóng tem, ngày tháng, những trang phục và phụ kiện bé đã chọn,
+và mỗi bạn đang mặc gì. Trạm đổi quà không bán gì, không có gì ngẫu nhiên, không dính tới tiền. Xoá hồ
+sơ của bé hoặc xoá ứng dụng là xoá phần này.</p>
+<p><strong>Trang phục và ảnh ở Tiệm thời trang.</strong> Bé đã mặc gì cho Daisy hoặc Miu, và những tấm ảnh bé chụp
+trong Tiệm: một album gồm 24 ảnh mới nhất cho mỗi bé, nằm trong bộ nhớ riêng của ứng dụng. Ảnh chỉ vào thư viện ảnh của máy khi bé chọn lưu; ứng dụng chỉ thêm được ảnh vào thư viện chứ không đọc được gì trong đó.
+Không có nút chia sẻ, và không tấm ảnh nào rời khỏi máy.</p>
+<p><strong>Tiến độ và trang truyện của Chuyến phiêu lưu.</strong> Bé đã đi xong những tập và chặng nào, và những trang bé
+làm trên đường đi, giữ cho cuốn sách của tập đó trong bộ nhớ riêng của ứng dụng, cho từng bé.</p>
+<p><strong>Những hoạt động được hiện.</strong> Nếu phụ huynh ẩn bớt hoạt động cho một bé trong Cài đặt, danh sách hoạt
+động bị ẩn được giữ cho bé đó, chỉ dưới dạng mã.</p>
+<p><strong>Câu hỏi gần nhất dành cho phụ huynh.</strong> Câu hỏi mà cổng phụ huynh hỏi lần gần nhất, cùng đáp án, để lần
+sau hỏi câu khác. Giữ cho cả máy, không theo từng bé.</p>
+<p><strong>Những gì Daisy ghi nhớ bé thích ("Sở thích được ghi nhớ").</strong> Khi bé nói với Daisy kiểu "Con thích
+mèo" hay "Con thích khủng long", hoặc cứ chọn mãi một hoạt động, Daisy có thể ghi nhớ điều đó để chọn
+gợi ý vẽ, câu chuyện, từ vựng và bài học hợp với bé, và trả lời dài ngắn theo ý bé. Cụ thể:</p>
+<ul>
+<li><em>Lưu gì.</em> Chỉ những mã ứng dụng vốn đã có: một từ có hình (ví dụ "con mèo"), một nhóm con vật, một
+  chủ đề, một hoạt động, và bé có thích câu trả lời ngắn hay không. Mỗi mục ghi bé đã nói ra hay Daisy
+  tự để ý thấy, kèm ngày tháng để mục tự hết hạn. Không lưu lời bé nói dưới dạng chữ, và không có chỗ
+  nào để một câu nói được cất vào.</li>
+<li><em>Không bao giờ lưu.</em> Không ghi âm, không đoạn chữ nhận dạng, không chữ tự do. Không lưu gì về gia
+  đình, cơ thể hay cảm xúc, kể cả khi bé nhắc tới. Không lưu điểm số, kết quả hay nhãn kiểu "kém toán":
+  bé đã học được gì chỉ lấy từ phần tiến độ ở trên.</li>
+<li><em>Bao lâu.</em> Điều bé nói ra được giữ 180 ngày kể từ lần nói gần nhất; điều Daisy chỉ để ý thấy, 30 ngày.
+  Nhiều nhất 24 mục cho mỗi bé, mục cũ bị xoá trước. Khi bé nói không còn thích nữa, hoặc nói "quên
+  đi", mục đó bị xoá.</li>
+<li><em>Mã hoá, chỉ trên máy này.</em> Các mục được mã hoá (AES-256, kèm kiểm tra toàn vẹn HMAC-SHA-256) trước khi
+  ghi, bằng một khoá 32 byte tạo ngẫu nhiên trên máy lần đầu cần dùng. Chính khoá đó lại được mã hoá bằng một khoá tạo
+  bên trong Android Keystore và không bao giờ lấy ra khỏi đó được; bản khoá đã bọc nằm trong bộ nhớ của ứng dụng, ở
+  thư mục Android không đưa vào bản sao lưu. Vì vậy một bản sao lưu hay một tệp bị chép đi chứa những mục không mở được
+  trên máy khác, và Daisy bắt đầu lại ở đó mà không nhớ gì. Nếu không tới được Keystore, máy không đọc và không ghi gì.
+  Mỗi bé được niêm phong riêng, nên mục của bé này không thể đọc thành mục của bé kia.</li>
+<li><em>Không chia sẻ.</em> Các mục không bao giờ được gửi lên máy chủ nào, không chia sẻ với bên thứ ba nào, và
+  không có trong yêu cầu AI Nâng cao. Khi mô hình có sẵn trong máy soạn câu trả lời của Daisy, mô hình
+  có thể được cho biết tối đa ba từ đã ghi nhớ (ví dụ "con mèo, khủng long") để lấy ví dụ bé thích;
+  việc đó diễn ra trên máy và không có gì rời khỏi máy.</li>
+<li><em>Mặc định bật, phụ huynh tắt được.</em> "Sở thích được ghi nhớ" bật sẵn cho từng bé cho tới khi phụ huynh
+  tắt. Trong Cài đặt, sau câu hỏi dành cho phụ huynh, phụ huynh xem được danh sách của từng bé, xoá
+  từng mục, bật hay tắt "Trả lời ngắn", bấm "Xoá tất cả", hoặc tắt hẳn việc ghi nhớ. Tắt đi thì Daisy
+  ngừng dùng và ngừng ghi thêm; những gì đã lưu vẫn còn, vẫn được mã hoá, cho đến khi phụ huynh xoá.
+  "Xoá tiến độ" cũng xoá luôn phần này. Nếu có lúc các mục đã lưu không mở được, chúng được để riêng ra
+  và việc ghi nhớ bắt đầu ở trạng thái tắt, để lựa chọn của phụ huynh không bao giờ bị lặng lẽ đảo lại.</li>
+</ul>
 <p><strong>Máy không bao giờ lưu.</strong> Không lưu bất cứ điều gì bé nói, không lưu giọng bé. Không lưu đoạn chữ
-nhận dạng được, không lưu chữ tự do dưới bất kỳ dạng nào, không lưu tấm hình nào, không lưu bức vẽ
-nào. Thứ được ghi lại chỉ là mã, ngày tháng và con số, không có gì đọc ngược lại thành lời bé nói
-hay thứ bé làm ra.</p>
+nhận dạng được, không lưu chữ tự do dưới bất kỳ dạng nào, không lưu tấm ảnh chụp nào. Ngoài những bức
+tranh bé chọn giữ lại (mô tả ở trên), thứ được ghi lại chỉ là mã, ngày tháng và con số, không có gì
+đọc ngược lại thành lời bé nói.</p>
 <p><strong>Tắt và xoá.</strong> "Ghi nhớ bài đã học" nằm trong phần cài đặt của ứng dụng, sau một câu hỏi chỉ
 người lớn trả lời được. Tắt đi thì máy ngừng ghi và giữ nguyên phần đã có; một nút riêng xoá sạch phần đã
 ghi. Giới hạn thời gian mỗi ngày cần bật ghi nhớ, vì không còn chỗ nào đếm số phút, và ứng dụng nói
 thẳng điều đó thay vì đưa ra một giới hạn không bao giờ tới.</p>
+<p><strong>Xoá hồ sơ của một bé.</strong> Ở cuối thẻ hồ sơ của bé trong Cài đặt, sau câu hỏi dành cho phụ huynh, phụ
+huynh có thể xoá hồ sơ của bé đang chơi. Ứng dụng hỏi hai lần, và ở lần thứ hai hai nút đổi chỗ cho
+nhau, để bấm nhầm hai lần liền vẫn giữ lại bé. Chỉ với bé đó, thao tác này xoá: tiến độ và quà, tranh
+vẽ và trang tô màu, những gì Daisy nhớ bé thích, quyền dùng AI Nâng cao, những bài hát bé đã xem, phần
+tiếng Anh, piano và trò chơi, tem và trang phục của Trạm đổi quà, trang phục và ảnh ở Tiệm thời trang, tiến độ và trang truyện của
+Chuyến phiêu lưu, các hoạt động bị ẩn, cùng tên, hình đại diện, tháng và năm sinh. Thao tác này không đụng tới cài đặt của máy, các lượt mua, giới hạn thời gian mỗi ngày, và video
+bài hát đã tải về máy (dùng chung cho mọi bé). Không hoàn tác được. Nếu trên máy còn một bé khác, ứng
+dụng tiếp tục với bé đó; nếu không còn ai, ứng dụng bắt đầu lại từ màn chào mừng.</p>
 <p><strong>Tháng miễn phí.</strong> Ngày bắt đầu tháng miễn phí được lưu trong bộ nhớ của ứng dụng và, để cài lại không
 làm nó bắt đầu lại, trong Block Store của Google trên chính máy này, với sao lưu đám mây đã tắt. Đó chỉ là một ngày tháng.</p>
 <h2>Ứng dụng không làm gì</h2>
@@ -208,10 +387,44 @@ làm nó bắt đầu lại, trong Block Store của Google trên chính máy n�
   không mang thông tin nào về bé.</li>
 <li>Không có tính năng mạng xã hội hay nhắn tin, không có đường dẫn nào bé chạm tới mà dẫn ra khỏi ứng dụng.</li>
 </ul>
+<h2>Tải video bài hát</h2>
+<p>Video của mục Học qua bài hát không có sẵn trong ứng dụng khi cài đặt. Khi bé chạm vào một video bài
+hát chưa có trên máy, ứng dụng xin đúng tệp video đó từ Firebase Storage của Google (một dịch vụ lưu
+trữ tệp) qua kết nối được mã hoá. Yêu cầu chỉ nêu tên tệp, không kèm tài khoản, mã nhận diện hay bất
+cứ điều gì bé nói hoặc làm. Trên Android, lượt tải đi qua chính thư viện Firebase mà ứng dụng mang theo cho AI Nâng cao;
+thư viện đó và các thư viện khác của Google gửi gì đã được mô tả ở trên. Như mọi lượt tải
+trên internet, máy chủ của Google thấy địa chỉ IP của máy để gửi tệp về; ứng dụng không lưu hay dùng
+địa chỉ này và không ai gắn nó với bé. Tệp được đối chiếu với bản ứng dụng được đóng gói kèm, lưu trên
+máy (không đưa vào bản sao lưu), và từ đó phát không cần mạng. Bé đã xem những bài nào chỉ được ghi
+trên máy. Phụ huynh xem được video chiếm bao nhiêu dung lượng và xoá hết trong Cài đặt, sau câu hỏi
+dành cho phụ huynh.</p>
+<h2>Những gì phụ huynh có thể chọn gửi đi</h2>
+<p>Ứng dụng không bao giờ tự gửi gì. Sau câu hỏi dành cho phụ huynh, phụ huynh có thể:</p>
+<ul>
+<li><strong>Chia sẻ báo cáo tiến độ hằng tuần.</strong> Nút Chia sẻ trên màn hình tiến độ tạo một bản tóm tắt ngắn
+  gồm tên của từng bé và số bài đã học, rồi mở bảng chia sẻ của Android. Phụ huynh chọn nơi gửi hoặc đóng bảng và không có gì được gửi. Ứng dụng không biết và không lưu
+  người nhận.</li>
+<li><strong>In một trang.</strong> Một trang tô màu để trống, một bức tranh bé đã giữ lại, hoặc giấy khen khi bé học
+  xong một unit tiếng Anh, một bài piano hay một bức ghép hình. Trang được vẽ ngay trên máy sau khi trả
+  lời câu hỏi dành cho phụ huynh, rồi đưa cho dịch vụ in của Android, nơi hiện màn hình in của hệ thống (một máy in, hoặc "Lưu dưới
+  dạng PDF"). Giấy khen ghi tên của bé, tên bạn đồng hành (Daisy
+  hay Miu), việc bé đã làm xong và ngày; giấy khen được vẽ ngay trên máy và ứng dụng không gửi tên bé
+  đi đâu. Không có gì rời khỏi máy trừ khi phụ huynh chọn máy in hoặc nơi lưu trên màn hình đó, và ứng
+  dụng không được biết trang đã đi đâu.</li>
+<li><strong>Báo lỗi một câu chuyện.</strong> Thao tác này mở một email nháp tới địa chỉ hỗ trợ, chỉ chứa mã câu
+  chuyện, phiên bản, ngôn ngữ và lý do, không có thông tin nào về bé. Phụ huynh tự bấm gửi.</li>
+<li><strong>Mở trang web.</strong> Chính sách quyền riêng tư mở trong trình duyệt.
+  Địa chỉ trang không kèm thông tin nào về phụ huynh hay bé.</li>
+<li><strong>Mở Cài đặt của Android</strong> để đổi quyền.</li>
+</ul>
 <h2>Trẻ em</h2>
-<p>Ứng dụng dành cho bé 4 – 8 tuổi, thuộc chương trình Designed for Families của Google Play, và cần phụ huynh thiết lập
-lần đầu. Mọi thao tác mua đều nằm sau cổng phụ huynh (một phép nhân hai chữ số); không màn hình nào bé chạm tới hiện giá
-hay cách mua. Ứng dụng không giữ gì về bé ở đâu ngoài chính máy của bạn: phần cài đặt xoá được, gỡ ứng dụng cũng xoá hết.</p>
+<p>Ứng dụng dành cho trẻ từ 4 đến 8 tuổi, thuộc chương trình Designed for Families của Google Play, và cần phụ huynh thiết lập. Ứng dụng có mua hàng trong ứng
+dụng, và mọi thao tác mua đều nằm sau cổng phụ huynh (một phép cộng ngắn viết bằng chữ, ví dụ hai mươi ba cộng mười bốn); không màn hình nào
+trẻ chạm tới có hiện giá hay lối mua. Ứng dụng không giữ thông tin nào về
+bé ở bất cứ đâu ngoài máy của phụ huynh, nên không có nơi nào khác giữ dữ liệu để phụ huynh yêu cầu
+cung cấp hay sửa. Mọi thứ ứng dụng ghi
+lại đều nằm trên máy của phụ huynh; phần cài đặt của ứng dụng xoá được, và gỡ ứng dụng cũng xoá
+hết.</p>
 <h2>Quyền truy cập bạn có thể đổi bất cứ lúc nào</h2>
 <p>Cài đặt › Ứng dụng › Daisy Bunny › Quyền: Micro, Máy ảnh và Thông báo. Tắt quyền nào thì chỉ hoạt động cần quyền đó
 ngừng; phần còn lại vẫn chạy.</p>
